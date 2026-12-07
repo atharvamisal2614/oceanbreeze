@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Tailwind v4 theme tokens — brand colours, fonts, shadows and animations.
+   All component styling is done with Tailwind utility classes. */
+@theme {
+  --color-deep: #0a3d55;
+  --color-deep-2: #062a3b;
+  --color-sea: #0f6f8f;
+  --color-lagoon: #19c3c0;
+  --color-aqua: #8ee8e1;
+  --color-coral: #ff6b57;
+  --color-sun: #ffc23d;
+  --color-pink: #ff8fab;
+  --color-sand: #fff7ea;
+  --color-sand-2: #fbecd3;
+  --color-ink: #12303d;
+  --color-muted: #5c7480;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-fun: var(--font-caveat), cursive;
+
+  --shadow-soft: 0 18px 50px -20px rgba(6, 42, 59, 0.35);
+  --shadow-card: 0 8px 24px -12px rgba(6, 42, 59, 0.3);
+
+  --ease-breeze: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-drift: drift 18s linear infinite;
+  --animate-drift-fast: drift 11s linear infinite reverse;
+  --animate-drift-slow: drift 26s linear infinite;
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-caustic: caustic 14s ease-in-out infinite alternate;
+  --animate-rise: rise linear infinite;
+  --animate-fade-up: fade-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes fade-up { from { opacity: 0; transform: translateY(40px); } }
+
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes bob { 50% { transform: translateY(-12px) rotate(4deg); } }
+  @keyframes float { 50% { transform: translate(14px, -10px) rotate(25deg); } }
+  @keyframes caustic { to { transform: translate(6%, 4%) rotate(8deg) scale(1.1); } }
+  @keyframes rise { to { transform: translateY(-560px); opacity: 0; } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-sand text-ink font-sans antialiased overflow-x-hidden leading-relaxed; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
